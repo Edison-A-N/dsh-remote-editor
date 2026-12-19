@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { defaultHost, encodePath, remoteUri, validHost } from '../lib/links.js'
-import { createInfoHandler } from '../lib/index.js'
+import { apply, createInfoHandler, INFO_PATH } from '../lib/index.js'
 
 test('builds Cursor and VS Code Remote-SSH links', () => {
   assert.equal(
@@ -63,13 +63,21 @@ function fakeRes() {
   return res
 }
 
-test('info route is fenced and GET-only', () => {
-  const handler = createInfoHandler({ authorize: (_req, res) => { res.status = 401; return false }, user: () => 'u' })
-  const denied = fakeRes()
-  handler({ method: 'GET' }, denied)
-  assert.equal(denied.status, 401)
+test('info route is fenced by webServer admission and GET-only', () => {
+  let route
+  let removed = false
+  const disposers = []
+  apply({
+    effect: (fn) => { disposers.push(fn()) },
+    webServer: { register: (r) => { route = r; return () => { removed = true } } },
+  })
+  assert.equal(route.path, INFO_PATH)
+  assert.equal(route.auth, 'required')
+  // The route is owned by an effect, so stopping the plugin removes it.
+  for (const dispose of disposers) dispose()
+  assert.equal(removed, true)
 
-  const open = createInfoHandler({ authorize: () => true, user: () => 'u' })
+  const open = createInfoHandler({ user: () => 'u' })
   const ok = fakeRes()
   open({ method: 'GET' }, ok)
   assert.deepEqual(JSON.parse(ok.body), { user: 'u' })
