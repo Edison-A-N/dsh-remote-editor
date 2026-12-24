@@ -36,7 +36,9 @@ On the computer running the browser:
 
 The first time a browser follows a `cursor://` or `vscode://` link it asks whether to open the app; allow it. If clicking does nothing, the editor is not installed or did not register its URL scheme.
 
-DSH `>=0.2.2-alpha.2 <0.3.0-0` (0.2.x, including its prereleases), Node `>=22.19`.
+DSH `>=0.2.3-alpha.2 <0.5.0-0` (0.2.3 and the 0.3 and 0.4 lines, including prereleases), Node `>=22.19`.
+
+0.4 support is based on a static review of the DSH 0.4.0-alpha.1 source and has not been tested at runtime on 0.4.0-alpha.1. After the first actual upgrade to 0.4, verify the session-header button, the default SSH host, and that `GET /plugins/remote-editor/api/info` returns 200 when signed in and 401 when signed out.
 
 ## Usage
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-editor",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DeepSeek Harness Web plugin: open the session workspace in Cursor, VS Code, VS Code Insiders or Windsurf on the computer running the browser, through Remote-SSH deep links. For DSH servers you reach from another machine.",
   "keywords": [
     "dsh",
@@ -53,7 +53,7 @@
   },
   "engines": {
     "node": ">=22.19",
-    "dsh": ">=0.2.3-alpha.2 <0.4.0-0"
+    "dsh": ">=0.2.3-alpha.2 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test tests/*.test.js",
